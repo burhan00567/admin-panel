@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অ্যাডমিন প্যানেল</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>পণ্য যুক্ত করুন</h1>
+  <form id="product-form">
+    <input type="text" name="name" placeholder="পণ্যের নাম" required />
+    <input type="number" name="price" placeholder="দাম" required />
+    <input type="text" name="category" placeholder="ক্যাটাগরি (যেমন: শার্ট)" required />
+    <input type="text" name="image" placeholder="ছবির লিংক" required />
+    <button type="submit">যোগ করুন</button>
+  </form>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    // Import Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDSiu23M5I7bGSh1houUU_u9PjagK-EHuc",
+      authDomain: "admin-pannel-6b353.firebaseapp.com",
+      projectId: "admin-pannel-6b353",
+      storageBucket: "admin-pannel-6b353.appspot.com",
+      messagingSenderId: "273205343956",
+      appId: "1:273205343956:web:cdd629f955673ede64ed41",
+      measurementId: "G-163DKTZ2RP"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Handle form submission
+    const form = document.getElementById("product-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const price = parseFloat(form.price.value);
+      const category = form.category.value.trim();
+      const image = form.image.value.trim();
+
+      try {
+        await addDoc(collection(db, "products"), {
+          name,
+          price,
+          category,
+          image,
+          createdAt: new Date()
+        });
+        alert("✅ পণ্য সফলভাবে যুক্ত হয়েছে!");
+        form.reset();
+      } catch (err) {
+        alert("❌ সমস্যা হয়েছে: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
